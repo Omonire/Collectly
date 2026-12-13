@@ -1,0 +1,24 @@
+:root {
+  /* Collectly Design Tokens */
+  --collectly-primary: #1B1464;
+  --collectly-primary-light: #2D25A0;
+  --collectly-accent: #00E676;
+  --collectly-accent-dark: #00C853;
+  --collectly-secondary: #64748B;
+  --collectly-surface: #F8FAFC;
+  --collectly-surface-dark: #0F172A;
+  --collectly-alert: #F59E0B;
+  --collectly-danger: #EF4444;
+  --collectly-text: #1E293B;
+  --collectly-text-muted: #94A3B8;
+  --collectly-white: #FFFFFF;
+
+  --collectly-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --collectly-font-body: 'Inter', system-ui, sans-serif;
+  --collectly-font-mono: 'JetBrains Mono', monospace;
+
+  --collectly-radius-sm: 6px;
+  --collectly-radius-md: 12px;
+  --collectly-radius-lg: 20px;
+  --collectly-radius-full: 9999px;
+}
