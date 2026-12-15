@@ -8,9 +8,10 @@ Plain HTML, CSS and JavaScript. No framework. No build step.
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page markup and copy |
-| `styles.css` | Styles, brand colors, 3D hero effect, responsive layout |
+| `styles.css` | Base styles, brand colors, 3D hero effect, responsive layout |
+| `premium.css` | Premium layer: refined type and cards, Security section styles, dark footer |
 | `app.js` | Waitlist config + form logic, scroll effect, reveal animations |
-| `vercel.json` | Vercel static deploy settings |
+| `vercel.json` | Vercel static deploy settings and security headers |
 | `assets/` | Brand logos copied from `.design/` |
 | `WAITLIST-SETUP.md` | How to connect the waitlist form to a Google Sheet |
 
@@ -54,6 +55,9 @@ For production: `npx vercel --cwd landing --prod`.
 
 ## Notes
 
+- `vercel.json` adds security headers: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy. These headers apply on Vercel only, not on the local Python server.
+- The Content-Security-Policy allows Google Fonts and the Apps Script waitlist endpoint. If you add a new external script, font or API, add its domain to the policy.
+- The Security section copy comes from `PLAN.md` (human approval, encryption, minimal data retention, SOC 2 on the roadmap). Update it if any claim changes.
 - The hero uses CSS 3D transforms driven by scroll (`--p` set by `app.js`). It turns off when the visitor has `prefers-reduced-motion` enabled.
 - Fonts (Plus Jakarta Sans, Inter, JetBrains Mono) load from Google Fonts with system fallbacks.
-- Edit copy in `index.html` and brand colors at the top of `styles.css`.
+- Edit copy in `index.html` and brand colors at the top of `styles.css` and `premium.css`.
