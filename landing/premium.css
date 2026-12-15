@@ -1996,6 +1996,7 @@ h1, h2, h3 {
   }
   .promise { width: 198px; }
   .alert { width: 220px; }
+  .hero-stage > .hero-layer.alert-card { display: none; }
   .hero-stage > .hero-layer.followup-card {
     --tx0: 0px;
     --ty0: 168px;
