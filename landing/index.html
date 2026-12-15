@@ -309,11 +309,13 @@
           <div class="field-row">
             <div class="field">
               <label for="wl-name">Name</label>
-              <input id="wl-name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe">
+              <input id="wl-name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe" aria-describedby="wl-name-error">
+              <p class="field__error" id="wl-name-error" hidden></p>
             </div>
             <div class="field">
               <label for="wl-email">Work email</label>
-              <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="jane@company.com">
+              <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="jane@company.com" aria-describedby="wl-email-error">
+              <p class="field__error" id="wl-email-error" hidden></p>
             </div>
           </div>
 
