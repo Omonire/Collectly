@@ -448,6 +448,39 @@
             <input id="wl-company" name="company" type="text" autocomplete="organization" placeholder="Northwind Studio">
           </div>
 
+          <p class="form-note">A few quick questions about your invoices <span class="opt">(optional)</span></p>
+
+          <div class="field">
+            <label for="wl-pain">What is your biggest pain with unpaid invoices?</label>
+            <textarea id="wl-pain" name="pain" rows="2" placeholder="Late payments, awkward follow-ups, no clear next step"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="wl-tools">What do you use to follow up on unpaid invoices today?</label>
+            <textarea id="wl-tools" name="tools" rows="2" placeholder="WhatsApp, Gmail, a spreadsheet"></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="wl-volume">Invoices you send in a typical month</label>
+              <input id="wl-volume" name="monthly_invoices" type="text" inputmode="numeric" placeholder="10">
+            </div>
+
+            <div class="field">
+              <label for="wl-days">How long it usually takes to get paid</label>
+              <input id="wl-days" name="time_to_pay" type="text" placeholder="30 days">
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="wl-wouldpay-label">Would you pay for a tool that handles this for you?</span>
+            <div class="choice" role="radiogroup" aria-labelledby="wl-wouldpay-label">
+              <label class="choice__item"><input type="radio" name="would_pay" value="Yes"> Yes</label>
+              <label class="choice__item"><input type="radio" name="would_pay" value="No"> No</label>
+              <label class="choice__item"><input type="radio" name="would_pay" value="Maybe"> Maybe</label>
+            </div>
+          </div>
+
           <button class="btn btn--mint btn--full" id="wl-submit" type="submit">
             <span class="btn__label">Join the waitlist</span>
             <span class="btn__spinner" aria-hidden="true"></span>
