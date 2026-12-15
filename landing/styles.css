@@ -542,6 +542,12 @@ a {
   margin-bottom: 0.2rem;
 }
 
+.invoice__due {
+  font-size: 0.82rem;
+  color: var(--slate);
+  margin-top: 0.35rem;
+}
+
 .invoice__amount {
   font-size: 2.35rem;
   font-weight: 700;

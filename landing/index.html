@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://collectly-waitlist.vercel.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Collectly — AI invoice follow-up for B2B service firms">
   <meta property="og:site_name" content="Collectly">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Collectly — Stop chasing. Start collecting.">
@@ -87,38 +88,26 @@
               </article>
             </div>
 
-            <div class="hero-layer followup-card">
-              <article class="card followup">
-                <div class="followup__head">
-                  <span class="followup__icon" aria-hidden="true">✉</span>
-                  <span class="followup__title">AI-drafted follow-up</span>
-                  <span class="followup__status">Draft ready</span>
+            <div class="hero-layer draft-card">
+              <article class="card draft">
+                <div class="draft__head">
+                  <span class="spark" aria-hidden="true">✨</span>
+                  <span>AI-drafted follow-up</span>
+                  <span class="badge badge--mint" style="margin-left:auto">Draft ready</span>
                 </div>
-                <p class="followup__subject">Subject: Quick follow-up on invoice #INV-2041</p>
-                <p class="followup__body">Hi Sarah — just checking in on the outstanding balance of $4,200. Could you confirm a payment date this week? Happy to adjust if needed.</p>
-                <div class="followup__actions">
-                  <button class="btn btn--mint btn--xs">Approve &amp; send</button>
-                  <button class="btn btn--ghost btn--xs">Edit</button>
+                <p class="draft__text">Hi Sarah — just checking in on the outstanding balance of $4,200. Could you confirm a payment date this week? Happy to adjust if needed.</p>
+                <div class="draft__actions">
+                  <span class="fake-btn fake-btn--mint">Approve &amp; send</span>
+                  <span class="fake-btn">Edit</span>
                 </div>
               </article>
             </div>
 
-            <div class="hero-layer promise-card">
-              <article class="card promise">
-                <div class="promise__head">
-                  <span class="promise__icon" aria-hidden="true">🤝</span>
-                  <span class="promise__title">Promise to pay</span>
-                </div>
-                <p class="promise__date">Promised by <strong>Apr 12</strong></p>
-                <p class="promise__note">Client said they'd pay by Friday. Collectly will remind you if it slips.</p>
-              </article>
-            </div>
-
-            <div class="hero-layer alert-card">
-              <article class="card alert">
-                <span class="alert__icon" aria-hidden="true">⚡</span>
-                <span class="alert__text">Escalation triggered — invoice overdue 7+ days</span>
-              </article>
+            <div class="hero-layer chip--paid">
+              <div class="chip">
+                <span class="chip__amount">+$4,200</span>
+                <span>Paid just now</span>
+              </div>
             </div>
 
           </div>
@@ -135,28 +124,22 @@
           <p class="section-lead">Late payments don't just hurt cash flow — they eat hours every week. Most small firms spend 5–10 hours a month chasing money they've already earned.</p>
         </div>
 
-        <div class="problem-grid">
-          <article class="problem-card">
-            <div class="problem-card__icon" aria-hidden="true">⏰</div>
-            <h3>Time drain</h3>
-            <p>Hours spent drafting follow-ups, checking who paid, and re-sending the same email.</p>
-          </article>
-          <article class="problem-card">
-            <div class="problem-card__icon" aria-hidden="true">🤷</div>
-            <h3>Awkward conversations</h3>
-            <p>Asking for money feels personal. Most people avoid it until it's too late.</p>
-          </article>
-          <article class="problem-card">
-            <div class="problem-card__icon" aria-hidden="true">📉</div>
-            <h3>Cash-flow gaps</h3>
-            <p>Unpaid invoices mean delayed payroll, deferred investments, and stress.</p>
-          </article>
-          <article class="problem-card">
-            <div class="problem-card__icon" aria-hidden="true">🧩</div>
-            <h3>Scattered tools</h3>
-            <p>Invoices in one app, clients in another, reminders in your head.</p>
-          </article>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat__num">5–15<span> hrs</span></p>
+            <p class="stat__label">Hours per week small B2B firms spend chasing unpaid invoices.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num">64<span>%</span></p>
+            <p class="stat__label">Of small businesses hit cash-flow problems from late payments.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num">2–50</p>
+            <p class="stat__label">Employees — the size of firms Collectly is built for.</p>
+          </div>
         </div>
+
+        <p class="problem-note">You did the work. You sent the invoice. <strong>Now you're waiting… and following up… and re-following up.</strong></p>
       </div>
     </section>
 
@@ -168,34 +151,34 @@
           <h2 id="features-title">Everything you need to get paid faster.</h2>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-card__icon" aria-hidden="true">🤖</div>
+        <div class="features">
+          <article class="feature feature--wide">
+            <div class="feature__icon" aria-hidden="true">🤖</div>
             <h3>AI-drafted follow-ups</h3>
             <p>Collectly writes the next message. You approve before it sends.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-card__icon" aria-hidden="true">🤝</div>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">🤝</div>
             <h3>Promise-to-pay tracking</h3>
             <p>Know what was promised and when. Get alerted if it slips.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-card__icon" aria-hidden="true">⚡</div>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">⚡</div>
             <h3>Overdue alerts</h3>
             <p>An escalation schedule that never forgets.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-card__icon" aria-hidden="true">📊</div>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">📊</div>
             <h3>Payment dashboard</h3>
             <p>See every invoice and payment in one place.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-card__icon" aria-hidden="true">📥</div>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">📥</div>
             <h3>CSV import</h3>
             <p>Import invoices from QuickBooks, Xero, or a CSV file.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-card__icon" aria-hidden="true">🛡️</div>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">🛡️</div>
             <h3>Human in control</h3>
             <p>AI suggests. You decide what goes out.</p>
           </article>
@@ -213,17 +196,17 @@
 
         <div class="steps">
           <div class="step">
-            <div class="step__num">1</div>
+            <div class="step__num">01</div>
             <h3>Import your invoices</h3>
             <p>Upload a CSV from QuickBooks, Xero, or any spreadsheet.</p>
           </div>
           <div class="step">
-            <div class="step__num">2</div>
+            <div class="step__num">02</div>
             <h3>Approve AI drafts</h3>
             <p>Collectly writes the follow-up. You review and send.</p>
           </div>
           <div class="step">
-            <div class="step__num">3</div>
+            <div class="step__num">03</div>
             <h3>Track promises</h3>
             <p>Log what clients promise. Get alerted if they slip.</p>
           </div>
@@ -239,28 +222,90 @@
           <h2 id="demo-title">See it in action.</h2>
           <p class="section-lead">A quick look at the dashboard and follow-up flow.</p>
         </div>
-        <div class="demo-frame">
-          <div class="demo-frame__bar">
-            <span></span><span></span><span></span>
+
+        <div class="demo-window" id="demo-app">
+          <div class="demo-bar">
+            <div class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="demo-url">app.collectly.com</div>
+            <div class="demo-live"><span class="demo-live__dot"></span> Live demo</div>
           </div>
-          <div class="demo-frame__body">
-            <p class="demo-placeholder">Demo video coming soon.</p>
+          <div class="demo-body">
+            <div class="demo-stats" id="demo-stats"></div>
+            <div class="demo-grid">
+              <div class="demo-list">
+                <div class="demo-tabs" id="demo-filters"></div>
+                <ul class="demo-rows" id="demo-rows"></ul>
+                <p class="demo-empty" id="demo-empty" hidden>No invoices in this view.</p>
+              </div>
+              <div class="demo-detail">
+                <div class="demo-detail__head">
+                  <div>
+                    <p class="demo-detail__label">Client</p>
+                    <h3 id="demo-detail-title"></h3>
+                    <p class="demo-detail__meta" id="demo-detail-meta"></p>
+                  </div>
+                  <span class="demo-badge" id="demo-detail-badge"></span>
+                </div>
+                <div class="demo-detail__amount-row">
+                  <span class="demo-detail__amount mono" id="demo-detail-amount"></span>
+                  <span class="demo-detail__date" id="demo-detail-date"></span>
+                </div>
+                <div class="demo-draft" id="demo-draft">
+                  <div class="demo-draft__head">
+                    <span class="spark" aria-hidden="true">✨</span> AI-drafted follow-up
+                    <span class="badge badge--mint" style="margin-left:auto">Draft ready</span>
+                  </div>
+                  <p class="demo-draft__text" id="demo-draft-text"></p>
+                  <textarea class="demo-draft__edit" id="demo-draft-edit" hidden aria-label="Edit draft"></textarea>
+                  <div class="demo-draft__actions">
+                    <button class="demo-btn demo-btn--mint" id="demo-send" type="button"><span id="demo-send-label">Approve &amp; send</span></button>
+                    <button class="demo-btn" id="demo-edit" type="button">Edit draft</button>
+                  </div>
+                  <p class="demo-draft__msg" id="demo-msg" role="status" aria-live="polite"></p>
+                </div>
+                <div class="demo-paid" id="demo-paid" hidden></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ SECURITY ============ -->
-    <section class="section" id="security" aria-labelledby="security-title">
+    <section class="security" id="security" aria-labelledby="security-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Security</p>
-          <h2 id="security-title">Your data stays yours.</h2>
+        <div class="security__layout">
+          <div>
+            <p class="eyebrow eyebrow--light" style="color:#7CFFB8">Security</p>
+            <h2 id="security-title">Your data stays yours.</h2>
+            <p class="security__lead">Financial data is sensitive. Collectly keeps it encrypted, minimal, and under your control.</p>
+            <a class="security__link" href="#waitlist">Join the waitlist →</a>
+          </div>
+          <div class="security__grid">
+            <div class="security__item">
+              <div class="security__icon" aria-hidden="true">🔒</div>
+              <h3>Encrypted at rest and in transit</h3>
+              <p>Your invoice and client data is encrypted end to end.</p>
+            </div>
+            <div class="security__item">
+              <div class="security__icon" aria-hidden="true">👤</div>
+              <h3>You approve every message</h3>
+              <p>AI suggests. You decide what goes out.</p>
+            </div>
+            <div class="security__item">
+              <div class="security__icon" aria-hidden="true">🗑️</div>
+              <h3>Delete your data anytime</h3>
+              <p>Export or remove your data on request.</p>
+            </div>
+            <div class="security__item">
+              <div class="security__icon" aria-hidden="true">🛡️</div>
+              <h3>SOC 2 on the roadmap</h3>
+              <p>Security and compliance built in from day one.</p>
+            </div>
+          </div>
         </div>
-        <div class="security-grid">
-          <div class="security-item"><span class="security-item__icon" aria-hidden="true">🔒</span><p>Encrypted at rest and in transit.</p></div>
-          <div class="security-item"><span class="security-item__icon" aria-hidden="true">👤</span><p>You approve every message before it sends.</p></div>
-          <div class="security-item"><span class="security-item__icon" aria-hidden="true">🗑️</span><p>Delete your data anytime.</p></div>
+        <div class="security__strip">
+          <span>Encrypted</span><span>·</span><span>Human in the loop</span><span>·</span><span>Minimal data retention</span><span>·</span><span>SOC 2 roadmap</span>
         </div>
       </div>
     </section>
@@ -272,12 +317,25 @@
           <p class="eyebrow">Who it's for</p>
           <h2 id="who-title">Built for B2B service firms.</h2>
         </div>
-        <div class="who-grid">
-          <div class="who-card">Consultants &amp; agencies</div>
-          <div class="who-card">Freelancers &amp; contractors</div>
-          <div class="who-card">Studios &amp; creative teams</div>
-          <div class="who-card">Professional services</div>
+        <div class="audience">
+          <div class="audience__card">
+            <h3>Consultants &amp; agencies</h3>
+            <p>Marketing, design, and management consultancies chasing client invoices.</p>
+          </div>
+          <div class="audience__card">
+            <h3>Freelancers &amp; contractors</h3>
+            <p>Solo practitioners billing $10K+ a month who hate awkward follow-ups.</p>
+          </div>
+          <div class="audience__card">
+            <h3>Studios &amp; creative teams</h3>
+            <p>Creative teams managing many small invoices across clients.</p>
+          </div>
+          <div class="audience__card">
+            <h3>Professional services</h3>
+            <p>Accountants, engineers, and lawyers with overdue accounts.</p>
+          </div>
         </div>
+        <p class="audience-note"><strong>Also welcome:</strong> accounting firms managing AR for their clients.</p>
       </div>
     </section>
 
@@ -288,32 +346,73 @@
           <p class="eyebrow">Roadmap</p>
           <h2 id="roadmap-title">What's coming.</h2>
         </div>
-        <div class="roadmap-list">
-          <div class="roadmap-item"><span class="roadmap-item__tag">Now</span><p>Waitlist &amp; early access</p></div>
-          <div class="roadmap-item"><span class="roadmap-item__tag">Next</span><p>MVP with AI follow-ups &amp; promise tracking</p></div>
-          <div class="roadmap-item"><span class="roadmap-item__tag">Later</span><p>Integrations (QuickBooks, Xero, Stripe)</p></div>
+        <div class="roadmap">
+          <div class="phase phase--now">
+            <div class="phase__head">
+              <span class="phase__badge">Now</span>
+              <span class="phase__time">Live</span>
+            </div>
+            <h3>Waitlist &amp; early access</h3>
+            <ul>
+              <li>Landing page and waitlist</li>
+              <li>Customer discovery interviews</li>
+              <li>Brand and design system</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="phase__head">
+              <span class="phase__badge phase__badge--indigo">Next</span>
+              <span class="phase__time">Months 1–3</span>
+            </div>
+            <h3>MVP</h3>
+            <ul>
+              <li>Invoice import (QuickBooks, Xero, CSV)</li>
+              <li>AI-drafted follow-ups</li>
+              <li>Payment dashboard and alerts</li>
+              <li>Promise-to-pay tracking</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="phase__head">
+              <span class="phase__badge phase__badge--slate">Later</span>
+              <span class="phase__time">Months 4–6</span>
+            </div>
+            <h3>Integrations</h3>
+            <ul>
+              <li>Stripe payment links</li>
+              <li>SMS and WhatsApp follow-ups</li>
+              <li>Client payment portal</li>
+              <li>Cash-flow forecast</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ WAITLIST ============ -->
-    <section class="section section--alt" id="waitlist" aria-labelledby="waitlist-title">
-      <div class="wrap waitlist-wrap">
-        <div class="section-head">
-          <p class="eyebrow">Join the waitlist</p>
+    <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+      <div class="waitlist__glow" aria-hidden="true"></div>
+      <div class="wrap waitlist__inner">
+        <div>
+          <p class="eyebrow eyebrow--light">Join the waitlist</p>
           <h2 id="waitlist-title">Be first in line.</h2>
-          <p class="section-lead">Early users get access first. Recover your first invoice free.</p>
+          <p class="waitlist__lead">Early users get access first. Recover your first invoice free.</p>
+          <ul class="waitlist__points">
+            <li>Early access to the MVP</li>
+            <li>Recover your first invoice free</li>
+            <li>Shape the product with your feedback</li>
+          </ul>
         </div>
 
         <form id="waitlist-form" class="waitlist-form" novalidate>
           <div class="field-row">
             <div class="field">
-              <label for="wl-name">Name</label>
+              <label for="wl-name">Name <span class="req">*</span></label>
               <input id="wl-name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe" aria-describedby="wl-name-error">
               <p class="field__error" id="wl-name-error" hidden></p>
             </div>
             <div class="field">
-              <label for="wl-email">Work email</label>
+              <label for="wl-email">Work email <span class="req">*</span></label>
               <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="jane@company.com" aria-describedby="wl-email-error">
               <p class="field__error" id="wl-email-error" hidden></p>
             </div>
@@ -321,23 +420,23 @@
 
           <div class="field-row">
             <div class="field">
-              <label for="wl-company">Company</label>
+              <label for="wl-company">Company <span class="opt">(optional)</span></label>
               <input id="wl-company" name="company" type="text" autocomplete="organization" placeholder="Acme Studio">
             </div>
             <div class="field">
-              <label for="wl-role">Role</label>
+              <label for="wl-role">Role <span class="opt">(optional)</span></label>
               <input id="wl-role" name="role" type="text" placeholder="Founder, Ops, Finance">
             </div>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="wl-volume">Invoices you send in a typical month</label>
+              <label for="wl-volume">Invoices you send in a typical month <span class="opt">(optional)</span></label>
               <input id="wl-volume" name="monthly_invoices" type="text" inputmode="numeric" placeholder="10">
             </div>
 
             <div class="field">
-              <label for="wl-days">How long it usually takes to get paid</label>
+              <label for="wl-days">How long it usually takes to get paid <span class="opt">(optional)</span></label>
               <input id="wl-days" name="time_to_pay" type="text" placeholder="30 days">
             </div>
           </div>
