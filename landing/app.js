@@ -7,6 +7,12 @@
    The form sends every answer directly to the Google Form
    (formResponse). The viewform link is the fallback if the
    direct send fails. See WAITLIST-SETUP.md.
+
+   WAITLIST_PREFILL maps form fields to Google Form entry IDs.
+   Fields without an entry ID (e.g. role) are collected but
+   not sent to the Google Form. To add a question, submit one
+   test response through the Google Form and inspect the
+   formResponse payload for its entry.<number> ID.
    ============================================================ */
 const WAITLIST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/viewform";
 const WAITLIST_FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/formResponse";
@@ -14,8 +20,6 @@ const WAITLIST_PREFILL = {
   name: "entry.1130402675",
   email: "entry.73210412",
   company: "entry.1649073115",
-  pain: "entry.707565822",
-  tools: "entry.27846805",
   monthlyInvoices: "entry.279263572",
   timeToPay: "entry.1006529645",
   wouldPay: "entry.2019626740"
@@ -397,8 +401,7 @@ const WAITLIST_PREFILL = {
   var nameInput = document.getElementById("wl-name");
   var emailInput = document.getElementById("wl-email");
   var companyInput = document.getElementById("wl-company");
-  var painInput = document.getElementById("wl-pain");
-  var toolsInput = document.getElementById("wl-tools");
+  var roleInput = document.getElementById("wl-role");
   var volumeInput = document.getElementById("wl-volume");
   var daysInput = document.getElementById("wl-days");
   var wouldPayInputs = form.querySelectorAll('input[name="would_pay"]');
@@ -482,8 +485,7 @@ const WAITLIST_PREFILL = {
           name: name,
           email: email.toLowerCase(),
           company: companyInput.value.trim(),
-          pain: painInput.value.trim(),
-          tools: toolsInput.value.trim(),
+          role: roleInput ? roleInput.value.trim() : "",
           monthlyInvoices: volumeInput.value.trim(),
           timeToPay: daysInput.value.trim(),
           wouldPay: selectedWouldPay()
@@ -493,9 +495,7 @@ const WAITLIST_PREFILL = {
 
   function buildParams(entry) {
     var params = new URLSearchParams();
-    params.set(WAITLIST_PREFILL.name, entry.name);
-    params.set(WAITLIST_PREFILL.email, entry.email);
-    ["company", "pain", "tools", "monthlyInvoices", "timeToPay", "wouldPay"].forEach(function (key) {
+    Object.keys(WAITLIST_PREFILL).forEach(function (key) {
       if (entry[key]) {
         params.set(WAITLIST_PREFILL[key], entry[key]);
       }
@@ -553,7 +553,7 @@ const WAITLIST_PREFILL = {
       body: params.toString()
     })
       .then(function () {
-        console.info("[Collectly waitlist] Signup sent.", { email: entry.email });
+        console.info("[Collectly waitlist] Signup sent.", { email: entry.email, role: entry.role });
         form.reset();
         setFieldError(nameInput, nameError, "");
         setFieldError(emailInput, emailError, "");
