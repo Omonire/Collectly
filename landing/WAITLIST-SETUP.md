@@ -1,55 +1,76 @@
 # Waitlist setup: Google Form
 
-The landing page waitlist hands off to a Google Form.
-The visitor enters name, work email and company on the page.
-On submit, the page opens the Google Form with those three answers pre-filled.
-The visitor answers the rest of the questions and submits the form.
-Google stores every answer in the form's **Responses** tab.
+The landing page waitlist sends each signup straight to a Google Form.
+The visitor fills the form on the page and clicks **Join the waitlist** once.
+The page posts every answer to the form's `formResponse` URL.
+Google stores the answer in the form's **Responses** tab.
+No second form to fill in.
 
 ## 1. The form
 
 Current form: **COLLECTLY WAIT-LIST**
 <https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/viewform>
 
-Check that the form is public. In the form editor, click **Send**, then the link icon,
-and confirm **Anyone with the link** can respond. Do not share the editor link.
+The form must accept responses and must be open to anyone with the link.
+Check this in the form editor: **Send → link icon → Anyone with the link**.
 
-## 2. The page config
+## 2. Field map
 
 Open `landing/app.js`. At the top you will see:
 
 ```javascript
 const WAITLIST_FORM_URL = "https://docs.google.com/forms/d/e/.../viewform";
+const WAITLIST_FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/.../formResponse";
 const WAITLIST_PREFILL = {
   name: "entry.1130402675",
   email: "entry.73210412",
-  company: "entry.1649073115"
+  company: "entry.1649073115",
+  pain: "entry.707565822",
+  tools: "entry.27846805",
+  monthlyInvoices: "entry.279263572",
+  timeToPay: "entry.1006529645",
+  wouldPay: "entry.2019626740"
 };
 ```
 
-`WAITLIST_FORM_URL` is the form's public link, without `?usp=publish-editor`.
+Each `entry.` value is the field ID of one Google Form question:
 
-The three `entry.` values are the pre-fill field IDs for the Name, Work Email and
-Company questions. The current values match the COLLECTLY WAIT-LIST form. To confirm
-them for a form:
+| Site field | Google Form question | Entry |
+| --- | --- | --- |
+| Name | Name | `entry.1130402675` |
+| Work email | Work Email | `entry.73210412` |
+| Company | Company | `entry.1649073115` |
+| Pain | What is the biggest pain you have with unpaid invoices | `entry.707565822` |
+| Tools | What do you use to follow up unpaid invoices today | `entry.27846805` |
+| Monthly invoices | How many invoices do you send in a typical month | `entry.279263572` |
+| Time to pay | How long does it usually take you to get paid | `entry.1006529645` |
+| Would pay | Would you pay for a tool that handles this for you | `entry.2019626740` |
 
-1. Open the form editor and click the **pre-fill** icon (or **Get pre-filled link**).
-2. Type test values in Name, Work Email and Company.
-3. Click **Get link** and copy it.
-4. The link contains `entry.NUMBER=...` for each field, for example
-   `...viewform?usp=pp_url&entry.1130402675=Sam&entry.73210412=sam%40firm.com&entry.1649073115=Northwind`.
-5. Put each number in `WAITLIST_PREFILL`.
+`wouldPay` is a multiple-choice question. Send only the exact option text:
+`Yes`, `No` or `Maybe`.
 
-If you change the form questions, update these IDs. If the IDs do not match,
-the form still opens, but the answers are not pre-filled.
+`WAITLIST_FORM_URL` is used only for the fallback link. It is the form's public
+link without `?usp=publish-editor`.
+
+If you add or rename a question in Google Forms, update the entry IDs here.
+To find an entry ID, open the form editor, use **Get pre-filled link**, type a
+test value, click **Get link**, and read the `entry.NUMBER` in the URL.
 
 ## 3. Test it
 
 1. From the `landing/` folder, run `python3 -m http.server 3000`.
 2. Open <http://localhost:3000> and go to the waitlist section.
-3. Enter a test name, email and company, then click **Join the waitlist**.
-4. The Google Form opens with Name, Work Email and Company filled in.
-5. Answer the remaining questions and submit. Then check **Responses** in the form.
+3. Fill the fields and click **Join the waitlist**.
+4. The page shows "You're on the list."
+5. Open the form's **Responses** tab. A new row should have all answers.
 
-The page cannot read the form response, so it shows no "You're on the list" message.
-The Google Form shows its own confirmation after the visitor submits.
+The page sends with `fetch` in `no-cors` mode and
+`Content-Type: application/x-www-form-urlencoded`. Browsers allow this simple
+request without a CORS preflight. Google does not let the page read the reply,
+so the page cannot tell if Google rejected a response. Keep the required
+questions in the form to Name and Work Email only. The page enforces those two.
+If Google rejects the send, the page offers a link to the same form with all
+answers pre-filled.
+
+`vercel.json` must keep `https://docs.google.com` in `connect-src`. Without it,
+the browser blocks the send on Vercel.

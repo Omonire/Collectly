@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No framework. No build step.
 | `app.js` | Waitlist config + form logic, interactive dashboard demo, scroll effect, reveal animations |
 | `vercel.json` | Vercel static deploy settings and security headers |
 | `assets/` | Brand logos copied from `.design/` |
-| `WAITLIST-SETUP.md` | How the waitlist hand-off to Google Forms works |
+| `WAITLIST-SETUP.md` | How the waitlist sends answers to Google Forms |
 
 ## Preview locally
 
@@ -29,7 +29,7 @@ Do not open `index.html` directly with `file://` if the form does not behave as 
 
 ## Connect the waitlist
 
-The form hands off to a Google Form with name, email and company pre-filled. The form link and pre-fill field IDs are at the top of `app.js`. See [`WAITLIST-SETUP.md`](WAITLIST-SETUP.md) to change them.
+The form sends every answer directly to your Google Form, so the visitor submits once on the site. If the send fails, the page offers a pre-filled Google Form link as fallback. The form link and field IDs are at the top of `app.js`. See [`WAITLIST-SETUP.md`](WAITLIST-SETUP.md) to change them.
 
 ## Deploy on Vercel
 
@@ -54,7 +54,7 @@ For production: `npx vercel --cwd landing --prod`.
 ## Notes
 
 - `vercel.json` adds security headers: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy. These headers apply on Vercel only, not on the local Python server.
-- The Content-Security-Policy allows Google Fonts. The waitlist opens the Google Form as a normal page navigation, so it needs no extra policy entry. If you add a new external script, font or API, add its domain to the policy.
+- The Content-Security-Policy allows Google Fonts and `https://docs.google.com` (the waitlist sends signups there). If you add a new external script, font or API, add its domain to the policy.
 - The Demo section is an interactive preview with sample data in `app.js`. It is not connected to a backend. Click a filter, pick an invoice, edit the draft, and approve it to see the dashboard update.
 - The Security section copy comes from `PLAN.md` (human approval, encryption, minimal data retention, SOC 2 on the roadmap). Update it if any claim changes.
 - The hero uses CSS 3D transforms driven by scroll (`--p` set by `app.js`). It turns off when the visitor has `prefers-reduced-motion` enabled.
