@@ -287,7 +287,7 @@ We keep fixed costs near zero until revenue. AI API costs (~$20–50/mo during d
 
 1. ✅ Create repo + brand identity (done)
 2. ⬜ Validate: interview 10 agency owners / freelancers about invoice chasing
-3. ⬜ Build landing page + waitlist (I can build this now)
+3. ✅ Build landing page + waitlist (done — see landing/)
 4. ⬜ Build MVP dashboard skeleton (I can build this now)
 5. ⬜ Set up Stripe test mode for payments
 6. ⬜ Register collectly.com / collectly.io (check availability)

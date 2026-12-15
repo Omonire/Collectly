@@ -25,12 +25,12 @@ const WAITLIST_PREFILL = {
   name: "entry.1130402675",
   email: "entry.73210412",
   company: "entry.1649073115",
-  pain: "entry.707565822",
-  tools: "entry.27846805",
   monthlyInvoices: "entry.279263572",
   timeToPay: "entry.1006529645",
   wouldPay: "entry.2019626740"
 };
+// Fields without an entry ID (e.g. role) are collected but not sent to the
+// Google Form. See the comment at the top of app.js.
 ```
 
 Each `entry.` value is the field ID of one Google Form question:
@@ -40,8 +40,7 @@ Each `entry.` value is the field ID of one Google Form question:
 | Name | Name | `entry.1130402675` |
 | Work email | Work Email | `entry.73210412` |
 | Company | Company | `entry.1649073115` |
-| Pain | What is the biggest pain you have with unpaid invoices | `entry.707565822` |
-| Tools | What do you use to follow up unpaid invoices today | `entry.27846805` |
+| Role | (not sent) | (none - collected on site only) |
 | Monthly invoices | How many invoices do you send in a typical month | `entry.279263572` |
 | Time to pay | How long does it usually take you to get paid | `entry.1006529645` |
 | Would pay | Would you pay for a tool that handles this for you | `entry.2019626740` |
