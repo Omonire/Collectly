@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collectly — Stop chasing. Start collecting.</title>
+  <meta name="description" content="Collectly is the AI-powered invoice follow-up and promise-to-pay tracker for B2B service firms. Stop chasing. Start collecting.">
+  <meta name="theme-color" content="#1B1464">
+  <meta property="og:title" content="Collectly — Stop chasing. Start collecting.">
+  <meta property="og:description" content="AI-drafted invoice follow-ups you approve, promise-to-pay tracking and overdue alerts for small agencies, consultancies, freelancers and subcontractors.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Collectly home">
+        <img src="assets/logo-dark.svg" alt="Collectly" width="160" height="40">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#features">Features</a>
+        <a href="#who">Who it's for</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <a class="btn btn--mint btn--sm" href="#waitlist">Join the waitlist</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="wrap hero__inner">
+        <div class="hero-copy hero-layer">
+          <div class="hero-copy__inner">
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>AI invoice follow-up for B2B service firms</p>
+            <h1 id="hero-title">Stop chasing. <span class="mint">Start collecting.</span></h1>
+            <p class="hero__lead">Collectly drafts every follow-up, tracks every promise to pay and tells you when to escalate — so you get paid without the awkwardness.</p>
+            <div class="hero__actions">
+              <a class="btn btn--mint" href="#waitlist">Join the waitlist</a>
+              <a class="btn btn--ghost" href="#how">See how it works</a>
+            </div>
+            <p class="hero__note">Early access. Recover your first invoice free.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Collectly product preview: an invoice with a promise-to-pay date, an AI-drafted follow-up and a payment alert">
+          <div class="hero-stage" aria-hidden="true">
+
+            <div class="hero-layer invoice-card">
+              <article class="card invoice">
+                <div class="invoice__top">
+                  <div>
+                    <p class="invoice__label">Invoice</p>
+                    <p class="invoice__id mono">#INV-2041</p>
+                  </div>
+                  <span class="badge badge--amber">Overdue 4 days</span>
+                </div>
+                <p class="invoice__client">Northwind Studio</p>
+                <p class="invoice__amount mono">$4,800.00</p>
+                <dl class="invoice__meta">
+                  <div><dt>Issued</dt><dd class="mono">Nov 14</dd></div>
+                  <div><dt>Due</dt><dd class="mono">Dec 01</dd></div>
+                </dl>
+                <div class="invoice__promise">
+                  <span class="dot dot--amber"></span>
+                  <div>
+                    <p class="invoice__promise-title">Promise to pay</p>
+                    <p class="invoice__promise-sub">Client pays by <span class="mono">Dec 12</span></p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="hero-layer chip chip--paid">
+              <span class="dot dot--mint"></span>
+              <span>Paid this week</span>
+              <span class="mono chip__amount">$12,400</span>
+            </div>
+
+            <div class="hero-layer draft-card">
+              <div class="card draft">
+                <p class="draft__head"><span class="spark">&#10022;</span> AI draft ready <span class="badge badge--mint">You approve</span></p>
+                <p class="draft__text">“Hi Northwind, just checking in on invoice #INV-2041 — can we expect payment this week?”</p>
+                <div class="draft__actions">
+                  <span class="fake-btn fake-btn--mint">Approve &amp; send</span>
+                  <span class="fake-btn">Edit</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>The problem</p>
+          <h2 id="problem-title">The money is in. The chasing is the problem.</h2>
+          <p class="section-lead">Small agencies, consultancies, freelancers and subcontractors lose hours every week chasing unpaid invoices over email and WhatsApp. The work is done. The invoice is sent. Then the waiting starts.</p>
+        </div>
+
+        <div class="stats" data-reveal>
+          <div class="stat">
+            <p class="stat__num mono">5–15 <span>hrs</span></p>
+            <p class="stat__label">lost every week to chasing unpaid invoices.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num mono">64<span>%</span></p>
+            <p class="stat__label">of small businesses hit cash-flow problems from late payments.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num mono">#1</p>
+            <p class="stat__label">reason businesses delay: the follow-up feels awkward.</p>
+          </div>
+        </div>
+
+        <p class="problem-note" data-reveal>You do not need a debt collector. You need a calm system that follows up on time, every time. <strong>Collectly chases so you don't have to.</strong></p>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section section--white" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>What Collectly does</p>
+          <h2 id="features-title">Every follow-up, handled.</h2>
+          <p class="section-lead">AI does the drafting and the chasing. You stay in control of every message that goes out.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature" data-reveal>
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16v4M17 18h4"/></svg>
+            </span>
+            <h3>AI-drafted follow-ups</h3>
+            <p>Collectly reads the invoice history and writes the next message for you. You approve each message before it sends. No templates to fill in. No awkward wording to write at 11pm.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg>
+            </span>
+            <h3>Promise-to-pay tracking</h3>
+            <p>Know what was promised and when. If the date passes with no payment, Collectly knows before you do.</p>
+          </article>
+
+          <article class="feature" data-reveal>
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 10-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 004 0"/></svg>
+            </span>
+            <h3>Overdue alerts and escalation</h3>
+            <p>An escalation schedule that never forgets. Get a warning at soft overdue and a clear next step at critical.</p>
+          </article>
+
+          <article class="feature feature--wide" data-reveal>
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </span>
+            <h3>Payment dashboard</h3>
+            <p>See every invoice and payment in one place. Know how much is out, how much is promised and how much is in.</p>
+          </article>
+
+          <article class="feature feature--wide" data-reveal>
+            <span class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 01-11 6.6L4 20l1.4-4.8A7.5 7.5 0 1120 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+            </span>
+            <h3>Multi-channel follow-up <span class="tag">V1</span></h3>
+            <p>Start with email. Then reach clients where they reply: email, SMS and WhatsApp. One thread, one clear record of every message.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>How it works</p>
+          <h2 id="how-title">Three steps to calm cash flow.</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__num mono">01</span>
+            <h3>Connect your invoices</h3>
+            <p>Import from QuickBooks, Xero or a CSV file. Collectly reads the due dates, amounts and contacts.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num mono">02</span>
+            <h3>Approve the draft</h3>
+            <p>When an invoice needs a nudge, Collectly writes the follow-up. You read it, edit it if you like, and approve it.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num mono">03</span>
+            <h3>Collect and relax</h3>
+            <p>Collectly follows up on schedule, tracks promises and alerts you when to escalate. You see the money coming in.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHO IT'S FOR ============ -->
+    <section class="section section--white" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Who it's for</p>
+          <h2 id="who-title">Built for firms that invoice other businesses.</h2>
+          <p class="section-lead">Small B2B service firms with 2–50 people, and solo billers who bring in $10K or more a month.</p>
+        </div>
+
+        <div class="audience">
+          <article class="audience__card" data-reveal>
+            <h3>Marketing and creative agencies</h3>
+            <p>Retainers, project fees and change requests. Collectly keeps each one moving without holding your account team back.</p>
+          </article>
+          <article class="audience__card" data-reveal>
+            <h3>Consultancies</h3>
+            <p>Management, engineering and design firms. Milestone invoices go out on time and follow-ups never slip.</p>
+          </article>
+          <article class="audience__card" data-reveal>
+            <h3>Subcontractors</h3>
+            <p>You finished the work. Collectly makes sure the main contractor hears about the invoice until it is paid.</p>
+          </article>
+          <article class="audience__card" data-reveal>
+            <h3>Freelancers and solo billers</h3>
+            <p>Bill $10K+ a month on your own. Collectly handles the follow-up so you can stay on the work you love.</p>
+          </article>
+        </div>
+
+        <p class="audience-note" data-reveal><strong>Accounting firms:</strong> manage receivables for your clients from one place. White-label is on the V2 roadmap.</p>
+      </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Roadmap</p>
+          <h2 id="roadmap-title">Where Collectly is going.</h2>
+        </div>
+
+        <div class="roadmap">
+          <article class="phase phase--now" data-reveal>
+            <div class="phase__head">
+              <span class="phase__badge">MVP</span>
+              <span class="phase__time">Months 1–3</span>
+            </div>
+            <h3>Follow-ups and tracking</h3>
+            <ul>
+              <li>Invoice import from QuickBooks, Xero and CSV</li>
+              <li>AI-drafted emails with your approval</li>
+              <li>Payment dashboard</li>
+              <li>Overdue alerts and escalation schedule</li>
+              <li>Promise-to-pay tracking</li>
+            </ul>
+          </article>
+
+          <article class="phase" data-reveal>
+            <div class="phase__head">
+              <span class="phase__badge phase__badge--indigo">V1</span>
+              <span class="phase__time">Months 4–6</span>
+            </div>
+            <h3>More channels, faster payment</h3>
+            <ul>
+              <li>SMS and WhatsApp follow-ups</li>
+              <li>Client payment portal</li>
+              <li>Stripe payment links</li>
+              <li>Cash-flow forecast</li>
+            </ul>
+          </article>
+
+          <article class="phase" data-reveal>
+            <div class="phase__head">
+              <span class="phase__badge phase__badge--slate">V2</span>
+              <span class="phase__time">Months 7–12</span>
+            </div>
+            <h3>Negotiation and scale</h3>
+            <ul>
+              <li>AI negotiation agent</li>
+              <li>Multi-currency support</li>
+              <li>White-label for accounting firms</li>
+              <li>API and webhooks</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WAITLIST ============ -->
+    <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+      <div class="waitlist__glow" aria-hidden="true"></div>
+      <div class="wrap waitlist__inner">
+        <div class="waitlist__copy" data-reveal>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>Early access</p>
+          <h2 id="waitlist-title">Stop chasing.<br>Start collecting.</h2>
+          <p class="waitlist__lead">Join the waitlist for early access. Early users recover their first invoice free.</p>
+          <ul class="waitlist__points">
+            <li>First look when the MVP opens</li>
+            <li>Direct line to the team</li>
+            <li>No card needed</li>
+          </ul>
+        </div>
+
+        <form class="waitlist-form" id="waitlist-form" novalidate data-reveal>
+          <div class="field">
+            <label for="wl-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="wl-name" name="name" type="text" autocomplete="name" placeholder="Sam Rivera" required aria-describedby="wl-name-error">
+            <p class="field__error" id="wl-name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="wl-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="sam@yourfirm.com" required aria-describedby="wl-email-error">
+            <p class="field__error" id="wl-email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="wl-company">Company <span class="opt">(optional)</span></label>
+            <input id="wl-company" name="company" type="text" autocomplete="organization" placeholder="Northwind Studio">
+          </div>
+
+          <button class="btn btn--mint btn--full" id="wl-submit" type="submit">
+            <span class="btn__label">Join the waitlist</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="form-status" id="wl-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Collectly" width="160" height="40">
+        <p>Stop chasing. Start collecting.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#problem">Problem</a>
+        <a href="#features">Features</a>
+        <a href="#who">Who it's for</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#waitlist">Waitlist</a>
+      </nav>
+      <p class="footer-copy">© 2026 Collectly. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
