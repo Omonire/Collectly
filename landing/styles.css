@@ -1215,6 +1215,108 @@ a {
   font-weight: 700;
 }
 
+/* ---------- Waitlist extra questions ---------- */
+.form-note {
+  margin: 0.4rem 0 1.05rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #94A3B8;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #CBD5E1;
+}
+
+.field textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field textarea::placeholder {
+  color: #8B9BB8;
+}
+
+.field textarea:hover {
+  border-color: rgba(0, 230, 118, 0.5);
+}
+
+.field textarea:focus {
+  outline: none;
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.35);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.field .choice__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  color: #CBD5E1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.field .choice__item:hover {
+  border-color: rgba(0, 230, 118, 0.5);
+}
+
+.field .choice__item input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--mint);
+}
+
+.field .choice__item:has(input:checked) {
+  background: rgba(0, 230, 118, 0.16);
+  border-color: var(--mint);
+  color: #FFFFFF;
+}
+
+.field .choice__item:has(input:focus-visible) {
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--white);
