@@ -4,15 +4,21 @@
 
 /* ============================================================
    WAITLIST CONFIG
-   The form validates name, email and company, then opens this
-   Google Form with those three answers pre-filled. See
-   WAITLIST-SETUP.md.
+   The form sends every answer directly to the Google Form
+   (formResponse). The viewform link is the fallback if the
+   direct send fails. See WAITLIST-SETUP.md.
    ============================================================ */
 const WAITLIST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/viewform";
+const WAITLIST_FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/formResponse";
 const WAITLIST_PREFILL = {
   name: "entry.1130402675",
   email: "entry.73210412",
-  company: "entry.1649073115"
+  company: "entry.1649073115",
+  pain: "entry.707565822",
+  tools: "entry.27846805",
+  monthlyInvoices: "entry.279263572",
+  timeToPay: "entry.1006529645",
+  wouldPay: "entry.2019626740"
 };
 
 /* ============================================================
@@ -391,17 +397,37 @@ const WAITLIST_PREFILL = {
   var nameInput = document.getElementById("wl-name");
   var emailInput = document.getElementById("wl-email");
   var companyInput = document.getElementById("wl-company");
+  var painInput = document.getElementById("wl-pain");
+  var toolsInput = document.getElementById("wl-tools");
+  var volumeInput = document.getElementById("wl-volume");
+  var daysInput = document.getElementById("wl-days");
+  var wouldPayInputs = form.querySelectorAll('input[name="would_pay"]');
+  var submitBtn = document.getElementById("wl-submit");
+  var submitLabel = submitBtn.querySelector(".btn__label");
   var statusEl = document.getElementById("wl-status");
   var nameError = document.getElementById("wl-name-error");
   var emailError = document.getElementById("wl-email-error");
 
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var isSending = false;
 
-  function setStatus(message, type) {
-    statusEl.textContent = message;
+  function setStatus(message, type, fallbackUrl) {
+    statusEl.textContent = "";
     statusEl.classList.remove("is-success", "is-error");
     if (type) {
       statusEl.classList.add("is-" + type);
+    }
+    if (!message) {
+      return;
+    }
+    statusEl.appendChild(document.createTextNode(message));
+    if (fallbackUrl) {
+      var link = document.createElement("a");
+      link.href = fallbackUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "open the form directly";
+      statusEl.appendChild(link);
     }
   }
 
@@ -417,10 +443,18 @@ const WAITLIST_PREFILL = {
     }
   }
 
+  function selectedWouldPay() {
+    for (var i = 0; i < wouldPayInputs.length; i++) {
+      if (wouldPayInputs[i].checked) {
+        return wouldPayInputs[i].value;
+      }
+    }
+    return "";
+  }
+
   function validateForm() {
     var name = nameInput.value.trim();
     var email = emailInput.value.trim();
-    var company = companyInput.value.trim();
     var valid = true;
 
     if (!name) {
@@ -444,18 +478,34 @@ const WAITLIST_PREFILL = {
     }
 
     return valid
-      ? { name: name, email: email.toLowerCase(), company: company }
+      ? {
+          name: name,
+          email: email.toLowerCase(),
+          company: companyInput.value.trim(),
+          pain: painInput.value.trim(),
+          tools: toolsInput.value.trim(),
+          monthlyInvoices: volumeInput.value.trim(),
+          timeToPay: daysInput.value.trim(),
+          wouldPay: selectedWouldPay()
+        }
       : null;
   }
 
-  function buildFormUrl(entry) {
+  function buildParams(entry) {
     var params = new URLSearchParams();
-    params.set("usp", "pp_url");
     params.set(WAITLIST_PREFILL.name, entry.name);
     params.set(WAITLIST_PREFILL.email, entry.email);
-    if (entry.company) {
-      params.set(WAITLIST_PREFILL.company, entry.company);
-    }
+    ["company", "pain", "tools", "monthlyInvoices", "timeToPay", "wouldPay"].forEach(function (key) {
+      if (entry[key]) {
+        params.set(WAITLIST_PREFILL[key], entry[key]);
+      }
+    });
+    return params;
+  }
+
+  function buildFallbackUrl(entry) {
+    var params = buildParams(entry);
+    params.set("usp", "pp_url");
     return WAITLIST_FORM_URL + "?" + params.toString();
   }
 
@@ -473,6 +523,9 @@ const WAITLIST_PREFILL = {
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (isSending) {
+      return;
+    }
 
     var entry = validateForm();
     if (!entry) {
@@ -484,7 +537,38 @@ const WAITLIST_PREFILL = {
       return;
     }
 
-    setStatus("Opening the form…", null);
-    window.location.href = buildFormUrl(entry);
+    var params = buildParams(entry);
+    isSending = true;
+    submitBtn.disabled = true;
+    submitBtn.classList.add("is-loading");
+    submitBtn.setAttribute("aria-busy", "true");
+    submitLabel.textContent = "Joining…";
+    setStatus("Sending your signup…", null);
+
+    // no-cors keeps this a simple request, so the browser sends no preflight.
+    fetch(WAITLIST_FORM_RESPONSE_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: params.toString()
+    })
+      .then(function () {
+        console.info("[Collectly waitlist] Signup sent.", { email: entry.email });
+        form.reset();
+        setFieldError(nameInput, nameError, "");
+        setFieldError(emailInput, emailError, "");
+        setStatus("You're on the list. We'll email you when early access opens.", "success");
+      })
+      .catch(function (error) {
+        console.error("[Collectly waitlist] Signup failed.", error);
+        setStatus("We could not send your signup. Please try again, or ", "error", buildFallbackUrl(entry));
+      })
+      .finally(function () {
+        isSending = false;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("is-loading");
+        submitBtn.setAttribute("aria-busy", "false");
+        submitLabel.textContent = "Join the waitlist";
+      });
   });
 })();
