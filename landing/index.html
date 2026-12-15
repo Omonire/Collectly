@@ -30,6 +30,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="#problem">Problem</a>
         <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
         <a href="#security">Security</a>
         <a href="#who">Who it's for</a>
         <a href="#roadmap">Roadmap</a>
@@ -215,6 +216,68 @@
             <p>Collectly follows up on schedule, tracks promises and alerts you when to escalate. You see the money coming in.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT DEMO ============ -->
+    <section class="section section--white demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">04</span>Product preview</p>
+          <h2 id="demo-title">See Collectly in action.</h2>
+          <p class="section-lead">This is a working preview of the dashboard with sample data. Filter the invoices. Pick one. Read the AI draft and approve it.</p>
+        </div>
+
+        <div class="demo-window" id="demo-app" data-reveal>
+          <div class="demo-bar">
+            <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="demo-url mono">app.collectly.io/invoices</span>
+            <span class="demo-live"><span class="demo-live__dot" aria-hidden="true"></span>Live demo</span>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-stats" id="demo-stats"></div>
+
+            <div class="demo-grid">
+              <div class="demo-list">
+                <div class="demo-tabs" id="demo-filters" role="group" aria-label="Filter invoices by status"></div>
+                <ul class="demo-rows" id="demo-rows" aria-label="Invoices"></ul>
+                <p class="demo-empty" id="demo-empty" hidden>No invoices in this view.</p>
+              </div>
+
+              <aside class="demo-detail" aria-labelledby="demo-detail-title">
+                <div class="demo-detail__head">
+                  <div>
+                    <p class="demo-detail__label mono">Selected invoice</p>
+                    <h3 id="demo-detail-title">Northwind Studio</h3>
+                    <p class="demo-detail__meta mono" id="demo-detail-meta">#INV-2041 &#183; Due Dec 01</p>
+                  </div>
+                  <span class="demo-badge demo-badge--overdue" id="demo-detail-badge">Overdue 4 days</span>
+                </div>
+
+                <div class="demo-detail__amount-row">
+                  <p class="demo-detail__amount mono" id="demo-detail-amount">$4,800</p>
+                  <p class="demo-detail__date" id="demo-detail-date">No promise date yet</p>
+                </div>
+
+                <div class="demo-draft" id="demo-draft">
+                  <p class="demo-draft__head"><span class="spark">&#10022;</span> AI draft follow-up <span class="badge badge--mint">You approve</span></p>
+                  <p class="demo-draft__text" id="demo-draft-text"></p>
+                  <textarea class="demo-draft__edit" id="demo-draft-edit" rows="3" aria-label="Edit the follow-up draft" hidden></textarea>
+                  <div class="demo-draft__actions">
+                    <button class="demo-btn demo-btn--mint" id="demo-send" type="button"><span id="demo-send-label">Approve &amp; send</span></button>
+                    <button class="demo-btn" id="demo-edit" type="button">Edit draft</button>
+                  </div>
+                  <p class="demo-draft__msg" id="demo-msg" role="status" aria-live="polite"></p>
+                </div>
+
+                <p class="demo-paid" id="demo-paid" hidden></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <noscript><p class="demo-noscript">The interactive demo needs JavaScript. The rest of the page works without it.</p></noscript>
       </div>
     </section>
 
@@ -406,6 +469,7 @@
       <nav class="footer-nav" aria-label="Footer">
         <a href="#problem">Problem</a>
         <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
         <a href="#security">Security</a>
         <a href="#who">Who it's for</a>
         <a href="#roadmap">Roadmap</a>
