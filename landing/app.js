@@ -3,11 +3,17 @@
    ============================================================ */
 
 /* ============================================================
-   WAITLIST CONFIG — EDIT THIS ONE LINE
-   Replace the placeholder below with your Google Apps Script
-   Web App URL (ends in /exec). See WAITLIST-SETUP.md.
+   WAITLIST CONFIG
+   The form validates name, email and company, then opens this
+   Google Form with those three answers pre-filled. See
+   WAITLIST-SETUP.md.
    ============================================================ */
-const WAITLIST_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+const WAITLIST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/viewform";
+const WAITLIST_PREFILL = {
+  name: "entry.1130402675",
+  email: "entry.73210412",
+  company: "entry.1649073115"
+};
 
 /* ============================================================
    Everything below is site logic. You should not need to edit it.
@@ -385,15 +391,11 @@ const WAITLIST_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
   var nameInput = document.getElementById("wl-name");
   var emailInput = document.getElementById("wl-email");
   var companyInput = document.getElementById("wl-company");
-  var submitBtn = document.getElementById("wl-submit");
-  var submitLabel = submitBtn.querySelector(".btn__label");
   var statusEl = document.getElementById("wl-status");
   var nameError = document.getElementById("wl-name-error");
   var emailError = document.getElementById("wl-email-error");
 
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var PLACEHOLDER_PATTERN = /PASTE_YOUR_APPS_SCRIPT_URL_HERE/i;
-  var isSending = false;
 
   function setStatus(message, type) {
     statusEl.textContent = message;
@@ -446,17 +448,15 @@ const WAITLIST_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
       : null;
   }
 
-  function setSending(sending) {
-    isSending = sending;
-    submitBtn.disabled = sending;
-    submitBtn.classList.toggle("is-loading", sending);
-    submitBtn.setAttribute("aria-busy", sending ? "true" : "false");
-    submitLabel.textContent = sending ? "Joining…" : "Join the waitlist";
-  }
-
-  function isConfigured() {
-    var endpoint = String(WAITLIST_ENDPOINT || "").trim();
-    return endpoint !== "" && !PLACEHOLDER_PATTERN.test(endpoint) && /^https:\/\//i.test(endpoint);
+  function buildFormUrl(entry) {
+    var params = new URLSearchParams();
+    params.set("usp", "pp_url");
+    params.set(WAITLIST_PREFILL.name, entry.name);
+    params.set(WAITLIST_PREFILL.email, entry.email);
+    if (entry.company) {
+      params.set(WAITLIST_PREFILL.company, entry.company);
+    }
+    return WAITLIST_FORM_URL + "?" + params.toString();
   }
 
   nameInput.addEventListener("input", function () {
@@ -473,9 +473,6 @@ const WAITLIST_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (isSending) {
-      return;
-    }
 
     var entry = validateForm();
     if (!entry) {
@@ -487,61 +484,7 @@ const WAITLIST_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
       return;
     }
 
-    if (!isConfigured()) {
-      // Safe fallback: the endpoint is still the placeholder, so nothing was saved.
-      console.warn("[Collectly waitlist] Submit attempt (NOT saved: WAITLIST_ENDPOINT is not configured).", entry);
-      setStatus(
-        "The waitlist is not connected yet, so your details were not saved. Please check back soon.",
-        "error"
-      );
-      return;
-    }
-
-    setSending(true);
-    setStatus("Sending your signup…", null);
-    console.info("[Collectly waitlist] Submit attempt.", { email: entry.email, company: entry.company });
-
-    fetch(WAITLIST_ENDPOINT, {
-      method: "POST",
-      // text/plain keeps this a simple request, so the browser sends no CORS preflight.
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(entry),
-      redirect: "follow"
-    })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error("Unexpected response: " + response.status);
-        }
-        return response.text();
-      })
-      .then(function (text) {
-        var data = null;
-        try {
-          data = JSON.parse(text);
-        } catch (parseError) {
-          data = null;
-        }
-        if (data && data.result === "error") {
-          throw new Error(data.message || "The server rejected the signup.");
-        }
-        if (data && data.result !== "success") {
-          throw new Error("Unexpected server response.");
-        }
-        console.info("[Collectly waitlist] Signup saved.", { email: entry.email });
-        form.reset();
-        setFieldError(nameInput, nameError, "");
-        setFieldError(emailInput, emailError, "");
-        setStatus("You're on the list. We'll email you when early access opens.", "success");
-      })
-      .catch(function (error) {
-        console.error("[Collectly waitlist] Signup failed.", error);
-        setStatus(
-          "We could not reach the waitlist. Please try again in a moment, or check your connection.",
-          "error"
-        );
-      })
-      .finally(function () {
-        setSending(false);
-      });
+    setStatus("Opening the form…", null);
+    window.location.href = buildFormUrl(entry);
   });
 })();
