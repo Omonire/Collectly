@@ -4,26 +4,10 @@
 
 /* ============================================================
    WAITLIST CONFIG
-   The form sends every answer directly to the Google Form
-   (formResponse). The viewform link is the fallback if the
-   direct send fails. See WAITLIST-SETUP.md.
-
-   WAITLIST_PREFILL maps form fields to Google Form entry IDs.
-   Fields without an entry ID (e.g. role) are collected but
-   not sent to the Google Form. To add a question, submit one
-   test response through the Google Form and inspect the
-   formResponse payload for its entry.<number> ID.
+   Posts each signup to the self-hosted waitlist backend.
+   Backend URL: https://collectly-waitlist-backend.vercel.app
    ============================================================ */
-const WAITLIST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/viewform";
-const WAITLIST_FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdre2pj5DEwgx73_D0r9EJBsnmi-1oMJduX6OhiuH6lOqsm3Q/formResponse";
-const WAITLIST_PREFILL = {
-  name: "entry.1130402675",
-  email: "entry.73210412",
-  company: "entry.1649073115",
-  monthlyInvoices: "entry.279263572",
-  timeToPay: "entry.1006529645",
-  wouldPay: "entry.2019626740"
-};
+const WAITLIST_API_URL = "https://collectly-waitlist-backend.vercel.app";
 
 /* ============================================================
    Everything below is site logic. You should not need to edit it.
@@ -361,7 +345,7 @@ const WAITLIST_PREFILL = {
       } else {
         demoState.editingId = inv.id;
         demoRenderDetail();
-        demoEditEl.focus();
+        demoEditBtn.focus();
       }
     });
 
@@ -493,21 +477,6 @@ const WAITLIST_PREFILL = {
       : null;
   }
 
-  function buildParams(entry) {
-    var params = new URLSearchParams();
-    Object.keys(WAITLIST_PREFILL).forEach(function (key) {
-      if (entry[key]) {
-        params.set(WAITLIST_PREFILL[key], entry[key]);
-      }
-    });
-    return params;
-  }
-
-  function buildFallbackUrl(entry) {
-    var params = buildParams(entry);
-    params.set("usp", "pp_url");
-    return WAITLIST_FORM_URL + "?" + params.toString();
-  }
 
   nameInput.addEventListener("input", function () {
     if (nameInput.getAttribute("aria-invalid") === "true") {
@@ -537,7 +506,6 @@ const WAITLIST_PREFILL = {
       return;
     }
 
-    var params = buildParams(entry);
     isSending = true;
     submitBtn.disabled = true;
     submitBtn.classList.add("is-loading");
@@ -545,15 +513,18 @@ const WAITLIST_PREFILL = {
     submitLabel.textContent = "Joining…";
     setStatus("Sending your signup…", null);
 
-    // no-cors keeps this a simple request, so the browser sends no preflight.
-    fetch(WAITLIST_FORM_RESPONSE_URL, {
+    fetch(WAITLIST_API_URL + "/api/waitlist", {
       method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-      body: params.toString()
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry)
     })
-      .then(function () {
-        console.info("[Collectly waitlist] Signup sent.", { email: entry.email, role: entry.role });
+      .then(function (res) {
+        if (!res.ok) { throw new Error("request failed"); }
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) { throw new Error((data && data.error) || "failed"); }
+        console.info("[Collectly waitlist] Signup saved.", { email: entry.email, id: data.id });
         form.reset();
         setFieldError(nameInput, nameError, "");
         setFieldError(emailInput, emailError, "");
@@ -561,7 +532,7 @@ const WAITLIST_PREFILL = {
       })
       .catch(function (error) {
         console.error("[Collectly waitlist] Signup failed.", error);
-        setStatus("We could not send your signup. Please try again, or ", "error", buildFallbackUrl(entry));
+        setStatus("We could not send your signup. Please try again.", "error");
       })
       .finally(function () {
         isSending = false;
