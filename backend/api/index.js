@@ -5,89 +5,70 @@ const app = express();
 app.use(cors({ origin: process.env.FRONTEND_URL || "*" }));
 app.use(express.json());
 
-const ADMIN_USER = process.env.ADMIN_USER || "admin";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "1234";
-
-// --- Storage layer ---
-let pool = null;
-let useDb = false;
-let memStore = [];
-let memId = 1;
-
-async function initDb() {
-  if (!process.env.DATABASE_URL) return;
+// --- Supabase client ---
+let supabase = null;
+let dbError = null;
+function initDb() {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    dbError = "SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY missing";
+    return;
+  }
   try {
-    const { Pool } = require("pg");
-    pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
-    await pool.query(`CREATE TABLE IF NOT EXISTS waitlist (
-      id SERIAL PRIMARY KEY,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL,
-      company TEXT,
-      role TEXT,
-      monthly_invoices TEXT,
-      time_to_pay TEXT,
-      would_pay TEXT,
-      created_at TIMESTAMPTZ DEFAULT NOW()
-    )`);
-    useDb = true;
-    console.log("Postgres connected, waitlist table ready");
+    const { createClient } = require("@supabase/supabase-js");
+    supabase = createClient(url, key);
   } catch (e) {
-    console.error("DB init failed, falling back to in-memory:", e.message);
-    useDb = false;
-    pool = null;
+    dbError = e.message;
+    supabase = null;
   }
 }
-const dbReady = initDb();
+initDb();
 
 async function addEntry(entry) {
-  await dbReady;
-  if (useDb && pool) {
-    const r = await pool.query(
-      `INSERT INTO waitlist (name, email, company, role, monthly_invoices, time_to_pay, would_pay)
-       VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
-      [entry.name, entry.email, entry.company, entry.role, entry.monthlyInvoices, entry.timeToPay, entry.wouldPay]
-    );
-    return r.rows[0];
-  }
-  const row = { id: memId++, ...entry, monthly_invoices: entry.monthlyInvoices, time_to_pay: entry.timeToPay, would_pay: entry.wouldPay, created_at: new Date().toISOString() };
-  memStore.push(row);
-  return row;
+  if (!supabase) throw new Error(dbError || "Database not configured");
+  const { data, error } = await supabase
+    .from("waitlist")
+    .insert({
+      name: entry.name,
+      email: entry.email,
+      company: entry.company || null,
+      role: entry.role || null,
+      monthly_invoices: entry.monthlyInvoices || null,
+      time_to_pay: entry.timeToPay || null,
+      would_pay: entry.wouldPay || null,
+    })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
 }
 
 async function listEntries() {
-  await dbReady;
-  if (useDb && pool) {
-    const r = await pool.query("SELECT * FROM waitlist ORDER BY created_at DESC");
-    return r.rows;
-  }
-  return [...memStore].reverse();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("waitlist")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data || [];
 }
 
-// --- Auth middleware ---
-function basicAuth(req, res, next) {
-  const header = req.headers.authorization || "";
-  if (!header.startsWith("Basic ")) {
-    res.set("WWW-Authenticate", 'Basic realm="Collectly Admin"');
-    return res.status(401).send("Authentication required");
-  }
-  let decoded;
-  try {
-    decoded = Buffer.from(header.slice(6), "base64").toString("utf8");
-  } catch (e) {
-    return res.status(401).send("Bad auth");
-  }
-  const idx = decoded.indexOf(":");
-  const user = decoded.slice(0, idx);
-  const pass = decoded.slice(idx + 1);
-  if (user === ADMIN_USER && pass === ADMIN_PASSWORD) return next();
-  res.set("WWW-Authenticate", 'Basic realm="Collectly Admin"');
-  return res.status(401).send("Invalid credentials");
-}
+// --- Auth (disabled for preview; re-add to secure) ---
+// function basicAuth(req, res, next) { ... }
 
 // --- Routes ---
-app.get("/api/health", (req, res) => {
-  res.json({ ok: true, storage: useDb ? "postgres" : "memory" });
+app.get("/api/health", async (req, res) => {
+  if (!supabase) {
+    return res.status(503).json({ ok: false, connected: false, error: dbError || "not configured" });
+  }
+  try {
+    const { error } = await supabase.from("waitlist").select("id", { count: "exact", head: true });
+    if (error) throw error;
+    return res.json({ ok: true, connected: true, storage: "supabase" });
+  } catch (e) {
+    return res.status(503).json({ ok: false, connected: false, error: e.message });
+  }
 });
 
 app.post("/api/waitlist", async (req, res) => {
@@ -103,21 +84,21 @@ app.post("/api/waitlist", async (req, res) => {
     return res.status(201).json({ ok: true, id: row.id });
   } catch (e) {
     console.error(e);
-    return res.status(500).json({ error: "failed to save" });
+    return res.status(500).json({ error: e.message || "failed to save" });
   }
 });
 
-app.get("/api/admin/waitlist", basicAuth, async (req, res) => {
+app.get("/api/admin/waitlist", async (req, res) => {
   try {
     const rows = await listEntries();
     return res.json({ count: rows.length, entries: rows });
   } catch (e) {
     console.error(e);
-    return res.status(500).json({ error: "failed to load" });
+    return res.status(500).json({ error: e.message || "failed to load" });
   }
 });
 
-app.get("/api/admin/export", basicAuth, async (req, res) => {
+app.get("/api/admin/export", async (req, res) => {
   try {
     const rows = await listEntries();
     const cols = ["id", "name", "email", "company", "role", "monthly_invoices", "time_to_pay", "would_pay", "created_at"];
@@ -139,7 +120,7 @@ app.get("/api/admin/export", basicAuth, async (req, res) => {
   }
 });
 
-app.get("/admin", basicAuth, (req, res) => {
+app.get("/admin", (req, res) => {
   res.set("Content-Type", "text/html");
   res.send(ADMIN_HTML);
 });
@@ -153,7 +134,7 @@ const ADMIN_HTML = `<!DOCTYPE html>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #0b0d12; color: #e8eaf0; }
   h1 { margin: 0 0 16px; }
-  .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
   button { padding: 8px 14px; border: 0; border-radius: 6px; background: #4f7cff; color: #fff; cursor: pointer; }
   button:hover { background: #3a63e0; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -161,12 +142,14 @@ const ADMIN_HTML = `<!DOCTYPE html>
   th { background: #151923; position: sticky; top: 0; }
   .count { color: #9aa3b2; }
   .empty { color: #9aa3b2; padding: 24px 0; }
+  .status { font-size: 13px; color: #9aa3b2; }
 </style>
 </head>
 <body>
 <h1>Collectly Waitlist</h1>
 <div class="bar">
   <span class="count" id="count"></span>
+  <span class="status" id="status"></span>
   <button onclick="load()">Refresh</button>
   <a href="/api/admin/export"><button>Export CSV</button></a>
 </div>
@@ -174,7 +157,7 @@ const ADMIN_HTML = `<!DOCTYPE html>
 <script>
 async function load() {
   const r = await fetch('/api/admin/waitlist');
-  if (!r.ok) { document.getElementById('tableWrap').innerHTML = '<p class="empty">Auth failed. Reload page.</p>'; return; }
+  if (!r.ok) { document.getElementById('tableWrap').innerHTML = '<p class="empty">Failed to load.</p>'; return; }
   const data = await r.json();
   document.getElementById('count').textContent = data.count + ' submissions';
   if (!data.count) { document.getElementById('tableWrap').innerHTML = '<p class="empty">No submissions yet.</p>'; return; }
@@ -186,6 +169,9 @@ async function load() {
   html += '</tbody></table>';
   document.getElementById('tableWrap').innerHTML = html;
 }
+fetch('/api/health').then(r=>r.json()).then(d=>{
+  document.getElementById('status').textContent = d.connected ? 'DB connected' : ('DB: ' + (d.error||'not connected'));
+}).catch(()=>{});
 load();
 </script>
 </body>
