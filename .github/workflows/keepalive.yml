@@ -1,4 +1,4 @@
-name: Keep Supabase awake
+name: Keep Neon awake
 
 on:
   schedule:
@@ -9,16 +9,12 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase
+      - name: Ping backend health
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
         run: |
-          if [ -z "$SUPABASE_URL" ]; then
-            echo "SUPABASE_URL secret not set; skipping"
+          if [ -z "$BACKEND_URL" ]; then
+            echo "BACKEND_URL secret not set; skipping"
             exit 0
           fi
-          curl -s -o /dev/null -w "%{http_code}\n" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            "$SUPABASE_URL/rest/v1/waitlist?select=id&limit=1"
+          curl -s -o /dev/null -w "%{http_code}\n" "$BACKEND_URL/api/health"

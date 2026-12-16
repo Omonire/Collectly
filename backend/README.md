@@ -1,11 +1,12 @@
 # Collectly Waitlist Backend
 
-Express backend for Vercel. Stores waitlist submissions in Supabase.
+Express backend for Vercel. Stores waitlist submissions in Neon Postgres.
 
-## Supabase setup
+## Neon setup
 
-1. Create a Supabase project.
-2. In the SQL editor, run:
+1. Create a Neon project at neon.tech.
+2. Copy the connection string (it looks like `postgres://user:pass@host/db?sslmode=require`).
+3. In the Neon SQL editor, run:
 
 ```sql
 create table if not exists public.waitlist (
@@ -21,9 +22,7 @@ create table if not exists public.waitlist (
 );
 ```
 
-3. Copy your project URL and service role key into Vercel env vars:
-   - `SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
+4. Add the connection string to Vercel env var `DATABASE_URL`.
 
 ## Deploy
 
@@ -35,4 +34,4 @@ Admin auth is disabled for preview. Re-enable by adding the `basicAuth` middlewa
 
 ## Health check
 
-`GET /api/health` returns `{ ok, connected, storage }`. Use it to verify Supabase credentials.
+`GET /api/health` returns `{ ok, connected, storage }`. Use it to verify the Neon connection.
