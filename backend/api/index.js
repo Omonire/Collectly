@@ -1,71 +1,48 @@
 const express = require("express");
 const cors = require("cors");
+const { Pool } = require("pg");
 
 const app = express();
 app.use(cors({ origin: process.env.FRONTEND_URL || "*" }));
 app.use(express.json());
 
-// --- Supabase client ---
-let supabase = null;
+let pool = null;
 let dbError = null;
 function initDb() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) {
-    dbError = "SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY missing";
-    return;
-  }
+  const url = process.env.DATABASE_URL;
+  if (!url) { dbError = "DATABASE_URL missing"; return; }
   try {
-    const { createClient } = require("@supabase/supabase-js");
-    supabase = createClient(url, key);
+    pool = new Pool({ connectionString: url, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 5000 });
   } catch (e) {
     dbError = e.message;
-    supabase = null;
+    pool = null;
   }
 }
 initDb();
 
 async function addEntry(entry) {
-  if (!supabase) throw new Error(dbError || "Database not configured");
-  const { data, error } = await supabase
-    .from("waitlist")
-    .insert({
-      name: entry.name,
-      email: entry.email,
-      company: entry.company || null,
-      role: entry.role || null,
-      monthly_invoices: entry.monthlyInvoices || null,
-      time_to_pay: entry.timeToPay || null,
-      would_pay: entry.wouldPay || null,
-    })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+  if (!pool) throw new Error(dbError || "Database not configured");
+  const { rows } = await pool.query(
+    `INSERT INTO waitlist (name, email, company, role, monthly_invoices, time_to_pay, would_pay)
+     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+    [entry.name, entry.email, entry.company || null, entry.role || null, entry.monthlyInvoices || null, entry.timeToPay || null, entry.wouldPay || null]
+  );
+  return rows[0];
 }
 
 async function listEntries() {
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from("waitlist")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return data || [];
+  if (!pool) return [];
+  const { rows } = await pool.query("SELECT * FROM waitlist ORDER BY created_at DESC");
+  return rows;
 }
 
-// --- Auth (disabled for preview; re-add to secure) ---
-// function basicAuth(req, res, next) { ... }
-
-// --- Routes ---
 app.get("/api/health", async (req, res) => {
-  if (!supabase) {
+  if (!pool) {
     return res.status(503).json({ ok: false, connected: false, error: dbError || "not configured" });
   }
   try {
-    const { error } = await supabase.from("waitlist").select("id", { count: "exact", head: true });
-    if (error) throw error;
-    return res.json({ ok: true, connected: true, storage: "supabase" });
+    await pool.query("SELECT 1");
+    return res.json({ ok: true, connected: true, storage: "neon" });
   } catch (e) {
     return res.status(503).json({ ok: false, connected: false, error: e.message });
   }
