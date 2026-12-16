@@ -3,7 +3,7 @@ const cors = require("cors");
 const { Pool } = require("pg");
 
 const app = express();
-app.use(cors({ origin: process.env.FRONTEND_URL || "*" }));
+app.use(cors({ origin: "https://collectly-eight.vercel.app" }));
 app.use(express.json());
 
 let pool = null;
